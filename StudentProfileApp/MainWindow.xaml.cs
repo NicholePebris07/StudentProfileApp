@@ -1,0 +1,62 @@
+﻿using System.Text;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+
+namespace StudentProfileApp
+{
+    /// <summary>
+    /// Interaction logic for MainWindow.xaml
+    /// </summary>
+    public partial class MainWindow : Window
+    {
+        public MainWindow()
+        {
+            InitializeComponent();
+        }
+
+        private void UpdateLoginButton()
+        {
+            btnLogin.IsEnabled =
+                !string.IsNullOrWhiteSpace(txtUsername.Text) &&
+                !string.IsNullOrWhiteSpace(pwdPassword.Password);
+        }
+
+        private void txtUsername_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            UpdateLoginButton();
+        }
+
+        private void pwdPassword_PasswordChanged(object sender, RoutedEventArgs e)
+        {
+            UpdateLoginButton();
+        }
+
+        private void btnLogin_Click(object sender, RoutedEventArgs e)
+        {
+            string username = txtUsername.Text;
+            string password = pwdPassword.Password;
+
+            if (username == "student" && password == "wpf2026")
+            {
+                ProfileWindow profile = new ProfileWindow(username);
+                profile.Show();
+                Close();
+            }
+            else
+            {
+                tbLoginStatus.Text = "Invalid username or password.";
+                tbLoginStatus.Foreground = Brushes.Red;
+
+                pwdPassword.Clear();
+                pwdPassword.Focus();
+            }
+        }
+    }
+}
